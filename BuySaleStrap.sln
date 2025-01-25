@@ -1,11 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35506.116 d17.12
+VisualStudioVersion = 17.12.35506.116
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuySaleStrap", "BuySaleStrap.csproj", "{6594703E-89BE-427C-A8DE-0EBB6528A1D3}"
 EndProject
-Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "DatabaseProject", "..\DatabaseProject\DatabaseProject.sqlproj", "{97A7D6CC-8DCA-4BFD-A20C-5BB60D8AEFB7}"
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "DatabaseBuySaleStrap", "DatabaseBuySaleStrap\DatabaseBuySaleStrap.sqlproj", "{AE05796D-DCCF-4270-A200-25C81E183ACD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,12 +17,12 @@ Global
 		{6594703E-89BE-427C-A8DE-0EBB6528A1D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6594703E-89BE-427C-A8DE-0EBB6528A1D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6594703E-89BE-427C-A8DE-0EBB6528A1D3}.Release|Any CPU.Build.0 = Release|Any CPU
-		{97A7D6CC-8DCA-4BFD-A20C-5BB60D8AEFB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{97A7D6CC-8DCA-4BFD-A20C-5BB60D8AEFB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{97A7D6CC-8DCA-4BFD-A20C-5BB60D8AEFB7}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
-		{97A7D6CC-8DCA-4BFD-A20C-5BB60D8AEFB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{97A7D6CC-8DCA-4BFD-A20C-5BB60D8AEFB7}.Release|Any CPU.Build.0 = Release|Any CPU
-		{97A7D6CC-8DCA-4BFD-A20C-5BB60D8AEFB7}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{AE05796D-DCCF-4270-A200-25C81E183ACD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AE05796D-DCCF-4270-A200-25C81E183ACD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AE05796D-DCCF-4270-A200-25C81E183ACD}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{AE05796D-DCCF-4270-A200-25C81E183ACD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AE05796D-DCCF-4270-A200-25C81E183ACD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AE05796D-DCCF-4270-A200-25C81E183ACD}.Release|Any CPU.Deploy.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
