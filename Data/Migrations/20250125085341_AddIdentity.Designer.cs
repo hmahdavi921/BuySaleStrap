@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace BuySaleStrap.Data.Migrations
 {
-    [DbContext(typeof(ApplicationDbContext))]
+    [DbContext(typeof(BuySaleStrapContext))]
     [Migration("20250125085341_AddIdentity")]
     partial class AddIdentity
     {

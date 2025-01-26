@@ -1,7 +1,11 @@
-﻿using BuySaleStrap.Models;
+﻿using BuySaleStrap.Data;
+using BuySaleStrap.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.DependencyInjection;
+using OtpNet;
 
 namespace BuySaleStrap.Controllers
 {
@@ -9,11 +13,15 @@ namespace BuySaleStrap.Controllers
     {
         private readonly ILogger<AccountController> _logger;
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly RoleManager<IdentityRole> _roleManager;
 
-        public AccountController(ILogger<AccountController> logger, UserManager<IdentityUser> userManager)
+        public AccountController(ILogger<AccountController> logger,
+            UserManager<IdentityUser> userManager,
+            RoleManager<IdentityRole>? roleManager)
         {
             _logger = logger;
             _userManager = userManager;
+            _roleManager = roleManager;
         }
 
         //
@@ -75,6 +83,27 @@ namespace BuySaleStrap.Controllers
             return View();
         }
 
+
+        //
+        // POST: /Account/VerifyPhoneNumber
+        [HttpPost]
+        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
+        public JsonResult VerifyPhoneNumber(string phoneNumber)
+        {
+            // generate new verify code 
+            byte[] secretKey = new Guid().ToByteArray();
+            Totp totp = new Totp(secretKey, 60);
+            // Send SMS to phoneNumber
+            //totp.ToString()
+
+            // Return the TOTP code as JSON
+            return new JsonResult(new { secretKey });
+        }
+
+
+
+
         //
         // POST: /Account/Register
         [HttpPost]
@@ -87,10 +116,15 @@ namespace BuySaleStrap.Controllers
             {
                 var user = new IdentityUser()
                 {
-                    UserName = model.UserName,
-                    Email = model.Email,
-                    EmailConfirmed = true
+                    UserName = model.PhoneNumber,
+                    PhoneNumber = model.PhoneNumber
                 };
+
+
+
+
+
+
                 var result = await _userManager.CreateAsync(user);
                 if (result.Succeeded)
                 {
@@ -104,7 +138,6 @@ namespace BuySaleStrap.Controllers
                 return View(model);
             }
 
-            // If we got this far, something failed, redisplay form
             return View(model);
         }
 
